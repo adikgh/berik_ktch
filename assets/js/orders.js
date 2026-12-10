@@ -68,7 +68,8 @@ document.addEventListener('click', function (e) {
 			location.reload()
 		} })
 	}
-	check(); setInterval(check, 15000)
+	check(); setInterval(function () { if (!document.hidden) check() }, 15000) // жасырын қойындыда сұрамайды (2026-12-10)
+	document.addEventListener('visibilitychange', function () { if (!document.hidden) check() })
 })()
 
 // Статус тарихы: астынан шығатын попап
