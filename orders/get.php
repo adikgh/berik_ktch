@@ -15,6 +15,7 @@
 
 	// Кезектегі тапсырыстар id тізімі (автожаңарту мен дыбыс үшін)
 	if (isset($_GET['queue'])) {
+		session_write_close(); // жиі сұрау: сессия құлпын бірден босатамыз, бір браузердің басқа сұраулары кезекте тұрмасын (хостинг процесс лимиті, 2026-12-10)
 		$ids = [];
 		$q = db::query("select id from retail_orders where ins_dt BETWEEN '$start_cdate' and '$end_cdate' and `paid` = 1 and company_id = '$cid' and `order_type` in (1, 2, 4) and `order_status` in (1, 8) order by id asc");
 		while ($r = mysqli_fetch_assoc($q)) $ids[] = (int)$r['id'];
