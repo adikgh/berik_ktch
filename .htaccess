@@ -1,2 +1,11 @@
 AddDefaultCharset utf-8
 ErrorDocument 404 /
+
+# Сканерлер (2026-12-10, хостинг процесс лимиті): .env, .git, wp-* сияқты жолдар PHP-ге жетпей бірден 403 алады.
+# Әйтпесе «ErrorDocument 404 /» әр сұрауға index.php-ді іске қосады.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule (^|/)\.(?!well-known/) - [F,L]
+	RewriteRule \.(env|ya?ml|sql|bak|old|orig|log|ini|sh|swp)$ - [F,NC,L]
+	RewriteRule (^|/)(wp-admin|wp-login|wp-content|wp-includes|wordpress|xmlrpc\.php|phpmyadmin|pma|cgi-bin|vendor/phpunit)($|/) - [F,NC,L]
+</IfModule>
